@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #e4e1dd; /* warm coffee background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .container img {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #000;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input[type="tel"] {
+            width: 90%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button.button {
+            background: #ff7e5f;
+            background: linear-gradient(45deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button.button:hover {
+            background: linear-gradient(45deg, #ff6a4d, #fea45e);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='images/orderconfirmed.jpg') }}" alt="Order Success">
+        <h2>Order Successful</h2>
+        <p>Thank you!</p>
+        <p>Your Order ID: <span class="order-id">{{ order_id }}</span></p>
+        <p>We are preparing your food now!</p>
+
+        <form method="POST" action="{{ url_for('send_payment_sms', order_id=order_id) }}">
+            <label for="mobile_number">Enter your mobile number:</label>
+            <input type="tel" id="mobile_number" name="mobile_number" pattern="[0-9]{10}" required placeholder="10-digit number">
+            <br>
+            <button type="submit" class="button">Pay Now</button>
+        </form>
+    </div>
+</body>
+</html>

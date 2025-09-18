@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Premium cafee- Welcome</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #8855b0; /* Purple tone */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            flex-direction: column;
+            text-align: center;
+        }
+        .container {
+             display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: blue;
+            
+            flex-direction: column;
+            text-align: center;
+    
+    
+    width: 600px;
+    height: 50%;
+    margin: 20px auto;
+    margin-left: 550px;
+    padding: 10px;
+    color:white;
+
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            width: 120px;
+            border-radius: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .start-button {
+            padding: 15px 30px;
+            background: #fca311;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .start-button:hover {
+            background: #ff9900;
+            transform: scale(1.05);
+        }
+
+        .food-image {
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="logo">
+        <!-- Optional: Add your logo image here -->
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Redios Logo">
+    </div>
+    <h1>New Premium Caffe</h1>
+   
+    
+    <img src="{{ url_for('static', filename='images/index1.jpeg') }}" alt="Food Display" class="food-image">
+    <p>Tap below to start your delicious journey!</p>
+    <a href="{{ url_for('menu') }}" class="start-button">Tap to Start</a>
+</body>
+</html>

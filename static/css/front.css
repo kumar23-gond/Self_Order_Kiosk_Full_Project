@@ -1,0 +1,92 @@
+body {
+   /*  background-image: url('../images/cart1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;*/
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #c1e0a6;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.container {
+     background-image: url('../images/cart2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+    margin-top: 100px;
+    
+    width: 1000px;
+    min-height: 500px;
+    height:auto;
+}
+
+h2{
+      font-size: 50px;
+       color: #f2f2f2;
+    font-family:'Courier New', Courier, monospace;
+    font-style: oblique;
+
+
+}
+
+h3 {
+    color: #f2f2f2;
+    font-size: 28px;
+    font-family: fantasy;
+}
+
+table {
+    margin-left: 160px;
+    margin-top: 40px;
+    border-collapse: collapse;
+    align-items: center;
+    align-content: center;
+    align-self: center;
+    width: 80%;
+    max-width: 600px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+a {
+    display: inline-block;
+    margin: 15px 10px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #45a049;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #f5f0f0;
+}

@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Cart</title></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/front.css') }}">
+
+<body><div class="container">  
+<h2>Your Cart</h2>
+<table border="1">
+<tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+{% for item in items %}
+<tr>
+  <td>{{ item.name }}</td>
+  <td>{{ item.price }}</td>
+  <td>{{ item.qty }}</td>
+  <td>{{ item.total }}</td>
+</tr>
+{% endfor %}
+</table>
+<h3>Total: ₹{{ total }}</h3>
+<a href="/checkout">Checkout</a> | <a href="/">Back to Menu</a></div>
+</body>
+</html>

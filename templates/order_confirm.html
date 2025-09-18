@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/order.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h2>Thank you for your order!</h2>
+<p>Your Order ID: <strong>{{ order_id }}</strong></p>
+
+        <p>Order Time: <strong>{{ order_time }}</strong></p>
+
+<h3>Bill Details:</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price (₹)</th>
+        <th>Total (₹)</th>
+    </tr>
+    {% for item in order_items %}
+    <tr>
+        <td>{{ item[0] }}</td> <!-- item name -->
+        <td>{{ item[2] }}</td> <!-- quantity -->
+        <td>{{ item[1] }}</td> <!-- price per unit -->
+        <td>{{ item[1] * item[2] }}</td> <!-- line total -->
+    </tr>
+    {% endfor %}
+</table>
+
+<p><strong>Total Amount Paid: ₹{{ total }}</strong></p>
+<a href="/">Order Again</a>
+
+   
+</div>
+</body>
+</html>

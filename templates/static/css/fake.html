@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <title>Menu</title>
+</head>
+<body>
+
+<div class="container">
+  
+
+    <h2>New Premium Caffe</h2>
+    {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+     
+
+    
+
+         <div class="menu-grid">
+        
+        
+    {% for item in items %}
+        <div class="menu-item">
+           <img src="{{ item[4] }}" alt="{{ item[1] }}">
+
+
+            <p><strong>{{ item[1] }}</strong> - ₹{{ item[3] }}</p>
+            <form method="POST" action="/add_to_cart">
+                <input type="hidden" name="item_id" value="{{ item[0] }}">
+                <input type="number" name="quantity" value="1" min="1">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+    {% endfor %}
+    </div> <a href="/menu" class="nth">Privious Menu</a>
+
+    <a href="/cart" class="go-cart">Go to Cart</a>
+    
+</div>
+
+</body>
+
+</html>
